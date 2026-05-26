@@ -93,11 +93,9 @@ clean (no-DP) baseline, plus an `.npz` of the raw numbers for re-plotting.
 ## Choosing proximity parameter `gamma`
 
 - `cross_state`: use multiple state histograms, set gamma to the mean pairwise
-  TV. Reasonable proxy for "P_priv looks like a typical state, P_pub looks
-  like another typical state."
+  TV. 
 - `fold`: split `P_pub` into K random folds, set gamma to the mean pairwise
-  TV between fold histograms. Lower (captures only sampling noise), useful
-  when private and public are drawn from the same population.
+  TV between fold histograms. 
 
 ## Using PubMix on your own data
 
