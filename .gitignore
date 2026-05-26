@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.ipynb_checkpoints/
+
+# data files (downloaded by acs_data_prep.py)
+data/
+*.npz
+*.csv
+
+# outputs
+*.png
+synthetic.csv
+synthetic_*.csv
+downstream_results.*
