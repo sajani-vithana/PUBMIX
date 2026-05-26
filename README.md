@@ -1,16 +1,15 @@
 # PubMix
 
-Differentially private synthetic data generation that mixes a private dataset
-with a noise distribution constructed from public reference data.
+PUBMIX is a domain-aware privacy mechanism for differentially private histogram sampling, with applications in private synthetic data generation. Instead of adding domain-agnostic noise, PUBMIX uses a public dataset from the same domain as the private data to construct a tailored domain-aware noise distribution. This allows the mechanism to generate differentially private synthetic samples that better preserve the structure of the private data, improving utility while maintaining formal privacy guarantees.
 
 For a private histogram `P_priv`, a public histogram `P_pub`, and a target
-number of synthetic samples `m`, PubMix produces
+number of synthetic samples `m`, PubMix produces a synthetic distribution `P_syn`, from which the `m` samples are drawn.
 
 ```
 P_syn = (1 - beta) * P_priv + beta * P_noise
 ```
 
-where `P_noise` is built from `P_pub` and `beta` is the smallest mixing weight
+where `P_noise` is built from `P_pub`, and a proximity paramter `gamma`. The mixing coefficient `beta` is the smallest constant
 such that drawing `m` i.i.d. samples from `P_syn` is `(eps, delta)`-DP.
 
 ## Files
@@ -91,11 +90,7 @@ python downstream_experiment.py \
 Produces an accuracy-vs-m plot comparing PubMix, LinMix, Gaussian, and a
 clean (no-DP) baseline, plus an `.npz` of the raw numbers for re-plotting.
 
-## Choosing gamma
-
-`gamma` upper-bounds the assumed TV between `P_priv` and `P_pub`. Too small a
-value can yield infeasible noise; too large just leaves performance on the
-table.
+## Choosing proximity parameter `gamma`
 
 - `cross_state`: use multiple state histograms, set gamma to the mean pairwise
   TV. Reasonable proxy for "P_priv looks like a typical state, P_pub looks
